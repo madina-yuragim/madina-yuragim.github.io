@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Madina uchun xat</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 28C4 19 3 13 5 9c3-5 9-4 11 1 2-5 8-6 11-1 2 4 1 10-11 19z' fill='%239b5cff'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{color-scheme:dark;background:#07030f radial-gradient(circle at 50% 42%,#3a1470 0,#1b0a3a 38%,#07030f 78%) fixed;color:#f6efff;font:500 21px/1.32 Caveat,"Segoe Print",cursive;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #d9c2ff;outline-offset:4px}
+#sky{position:fixed;inset:0;width:100%;height:100%}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:opacity .8s}
+[hidden]{display:none!important}
+.off{opacity:0;pointer-events:none}
+/* envelope */
+#env{position:relative;width:min(82vw,380px);aspect-ratio:1.5;perspective:1000px;filter:drop-shadow(0 18px 40px #0009);animation:float 4s ease-in-out infinite}
+#env i{position:absolute;inset:0;border-radius:14px}
+.back{background:#cdbfdc}
+.paper{background:#fbf5ff;margin:5% 6%;z-index:1;transition:transform 1s .75s cubic-bezier(.3,.8,.3,1)}
+.pocket{z-index:2;background:linear-gradient(#efe6f7,#ddd0ea);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.fold{z-index:3;background:linear-gradient(#f6effb,#e9dff3);clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.flap{background:linear-gradient(#cdb9e2,#eadff5);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:50% 0;z-index:4;transition:transform .7s .35s ease-in,z-index 0s .75s}
+.seal{position:absolute;left:50%;top:58%;width:66px;height:66px;margin:-33px;z-index:6}
+.seal svg{position:absolute;inset:0;transition:transform .7s ease-in,opacity .7s}
+.seal svg:first-child{clip-path:polygon(0 0,54% 0,42% 36%,58% 62%,46% 100%,0 100%)}
+.seal svg:last-child{clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%,58% 62%,42% 36%)}
+.to{position:absolute;left:0;right:0;bottom:9%;z-index:5;color:#4a2b78;font-weight:700;font-size:27px;text-align:center}
+.hint{margin-top:30px;color:#d9c8f5}
+.open #env{animation:none}
+.open .seal svg:first-child{transform:translate(-46px,70px) rotate(-50deg);opacity:0}
+.open .seal svg:last-child{transform:translate(46px,80px) rotate(46deg);opacity:0}
+.open .flap{transform:rotateX(178deg);z-index:0}
+.open .paper{transform:translateY(-52%)}
+@keyframes float{50%{transform:translateY(-9px)}}
+/* letter */
+#sheet{width:min(92vw,460px);max-height:calc(100% - 92px);overflow:auto;padding:26px 26px 22px;border-radius:16px;background:linear-gradient(#fdf9ff,#efe4fa);color:#35205a;box-shadow:0 20px 60px #000a;transform:translateY(30px) scale(.94);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.in #sheet{transform:none}
+#sheet h1{font-size:33px;line-height:1.1;font-weight:700;color:#6a2fc4}
+#sheet p{margin-top:12px}
+#sheet>*{opacity:0;transition:opacity 1.3s}
+#sheet>.on{opacity:1}
+#go{margin-top:20px;min-height:52px;padding:0 34px;border-radius:26px;background:linear-gradient(#b586ff,#7b3fe0);box-shadow:0 0 28px #9b5cff99;font-weight:700;font-size:25px;color:#fff;flex:none;opacity:0;transition:opacity .9s;pointer-events:none}
+#go.on{opacity:1;pointer-events:auto}
+/* galaxy */
+#cap,#end{position:fixed;left:0;right:0;text-align:center;padding:0 18px;pointer-events:none;transition:opacity 1.2s;text-shadow:0 0 18px #9b5cff}
+#cap{bottom:13%;font-size:25px;color:#e4d3ff}
+#end{bottom:max(5.5%,30px)}
+#end b{display:block;font-size:clamp(46px,13vw,66px);line-height:1}
+#end span{font-size:25px;color:#e4d3ff}
+.ico{position:fixed;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;border:1px solid #ffffff2e;z-index:9}
+#snd{left:14px;top:14px}#again{right:14px;top:14px}
+.ico svg{width:22px;fill:none;stroke:#f1e7ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mute .w{display:none}
+@media(max-height:700px){body{font-size:19px}#sheet{padding:18px 22px}#sheet p{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<section id="s1">
+  <button id="env" aria-label="Xatni ochish">
+    <i class="back"></i><i class="paper"></i><i class="pocket"></i><i class="fold"></i><i class="flap"></i>
+    <span class="seal"></span><span class="to">Madina</span>
+  </button>
+  <p class="hint">Xatni ochish uchun bosing</p>
+</section>
+<section id="s2" class="off" hidden>
+  <article id="sheet">
+    <h1>Madina jonim 💜</h1>
+    <p>Bu xatni yozishga ancha otlandim. Har safar gap topolmay, faqat ismingni yozib to‘xtab qolaman: Madina.</p>
+    <p>Sen bilan oddiy kun ham bayramga o‘xshaydi. Bir og‘iz gaping kayfiyatimni ko‘taradi, bitta kulging esa butun kunimga yetadi.</p>
+    <p>Balki buni senga tez-tez aytmasman. Shuning uchun bugun yozib qo‘yyapman: sen men uchun juda qadrlisan.</p>
+    <p>Binafsharangni yaxshi ko‘rishingni bilaman. Shuning uchun senga bir butun binafsha galaktika yig‘dim ✨</p>
+  </article>
+  <button id="go">Galaktikani ochish</button>
+</section>
+<p id="cap" class="off" aria-live="polite"></p>
+<div id="end" class="off"><b>Madina jonim</b><span>Mening galaktikam – sensan 💜</span></div>
+<button class="ico" id="snd" aria-label="Ovoz" hidden><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+<button class="ico" id="again" aria-label="Boshidan ko‘rish" hidden><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.500M4 3.500v5h5"/></svg></button>
+<audio id="m" src="music.mp3" preload="auto" loop></audio>
+<script src="portrait.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seal='<svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="31" fill="#7b3fe0"/><circle cx="33" cy="33" r="24" fill="#9b5cff"/><path d="M33 46C20 37 19 30 21 26c3-5 9-4 12 2 3-6 9-7 12-2 2 4 1 11-12 20z" fill="none" stroke="#f3eaff" stroke-width="2.4"/></svg>';
+document.querySelector('.seal').innerHTML=seal+seal;
+const music=$('m'),wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+
+/* ---- stars ---- */
+const WORD='madina',P=window.PORTRAIT,raw=atob(P.data);
+const v=[],R=Math.random;let stars=0;
+const add=(x,y,l,k)=>{v.push(x,y,l,R(),R(),R(),R(),k);stars++};
+for(let i=0;i<460;i++)add(R()*2-1,R()*2-1,.2+R()*.6,8);              // far sky
+for(let j=0;j<P.r;j++)for(let i=0;i<P.c;i++){                       // galaxy, then portrait
+  const l=raw.charCodeAt(j*P.c+i)/255;if(l>.05)add((i+.5)/P.c*2-1,1-(j+.5)/P.r*2,l,(i+j*2)%WORD.length)}
+for(let i=0;i<70;i++)add(0,0,1,7);                                  // hearts
+const cv=$('sky'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
+let t0=-1,T=-1;
+const boot=()=>{
+  const a=document.createElement('canvas');a.width=1024;a.height=128;const x=a.getContext('2d');
+  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='900 132px Arial,Roboto,"Liberation Sans",sans-serif';
+  [...WORD.toUpperCase()].forEach((c,i)=>{x.save();x.translate(i*128+64,70);x.scale(Math.min(3,104/x.measureText(c).width),1.12);x.fillText(c,0,0);x.restore()});
+  x.save();x.translate(7*128+64,64);x.scale(4,4);x.beginPath();x.moveTo(0,12);x.bezierCurveTo(-20,-3,-13,-16,-5,-13);x.bezierCurveTo(-2,-12,0,-9,0,-7);x.bezierCurveTo(0,-9,2,-12,5,-13);x.bezierCurveTo(13,-16,20,-3,0,12);x.fill();x.restore();
+  const pr=gl.createProgram(),sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(pr,o)};
+  sh(gl.VERTEX_SHADER,`attribute vec4 a;attribute vec4 b;uniform float T,L,D,C;uniform vec2 S,W;varying vec4 col;varying float k;varying float soft;
+  float ez(float x){x=clamp(x,0.,1.);return x*x*(3.-2.*x);}
+  void main(){
+    vec3 p=a.xyz;vec4 s=vec4(a.w,b.xyz);k=b.w;soft=0.;
+    if(k>7.5){ // far sky
+      gl_Position=vec4(p.xy,0.,1.);gl_PointSize=(1.2+2.2*s.x)*D;col=vec4(.85,.76,1.,p.z*(.55+.45*sin(L*(.6+s.y*1.8)+s.z*6.28)));soft=1.;return;}
+    if(k>6.5){ // hearts flying out
+      float q=(T-s.x*.9)/3.6,an=s.y*6.283,r=.95*(1.-pow(1.-clamp(q,0.,1.),2.2))*(.35+.65*s.z);
+      vec2 h=vec2(cos(an),sin(an)*.8)*r+vec2(0.,.35*q*q);
+      gl_Position=vec4(h*S+vec2(0.,.08),0.,1.);gl_PointSize=(q>0.&&q<1.)?(9.+15.*s.w)*D:0.;
+      col=vec4(mix(vec3(.76,.5,1.),vec3(1.,.62,.9),s.w),sin(clamp(q,0.,1.)*3.1416)*.9);return;}
+    float arm=floor(s.x*2.),r=.03+.97*pow(s.y,.78);
+    float dz=s.z+fract(s.w*7.3)-1.;float th=(abs(dz)*dz*1.9+dz*.35)*(1.25-.45*r)+arm*3.1416+r*6.1-T*.34/(.45+r);
+    float tilt=mix(.42,.86,ez((T-6.)/4.));
+    vec2 g=vec2(cos(th),sin(th)*tilt)*r*.96;g.y+=(fract(s.w*13.7)-.5)*.10*(1.-r)*(1.-tilt);
+    float an=s.w*6.283+s.x*20.;vec2 far=vec2(cos(an),sin(an))*(.02+.75*s.z);far+=vec2(sin(L*.7+s.y*9.),cos(L*.6+s.x*9.))*.05;
+    float e=ez((T-.2-s.z*1.6)/2.6);vec2 q=mix(far*e*1.2+far*.15,g,e);
+    float f=ez((T-9.6-s.x*2.2-(1.-p.z)*.8)/2.5);float sw=(1.-f)*f*2.2;
+    vec2 to=p.xy*W;q=mix(q*S+vec2(0.,.08),to+vec2(0.,.17),f)+vec2(sin(f*3.14+s.y*6.),cos(f*3.14+s.z*6.))*sw*.10;
+    gl_Position=vec4(q,0.,1.);
+    float tw=.72+.28*sin(L*(1.+s.y*2.5)+s.z*6.28);
+    gl_PointSize=mix((1.6+3.4*s.w*s.w+2.4*(1.-r))*D,C*(.72+.62*p.z),f);
+    vec3 v1=mix(vec3(1.,.93,1.),mix(vec3(.80,.42,1.),vec3(.42,.24,1.),r),smoothstep(.03,.42,r));v1=mix(v1,vec3(1.,.45,.86),step(.86,s.w)*.75);
+    vec3 v2=mix(vec3(.42,.16,.86),mix(vec3(.80,.60,1.),vec3(1.,.95,1.),smoothstep(.5,.95,p.z)),smoothstep(.06,.55,p.z));
+    float al=smoothstep(0.,.8,T-s.z)*mix(.74*tw,min(1.,.12+p.z*1.06)*(.93+.07*tw),f);
+    col=vec4(mix(v1,v2,f),al);soft=1.-smoothstep(.5,1.,f);}`);
+  sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform sampler2D X;varying vec4 col;varying float k;varying float soft;
+  void main(){vec2 c=gl_PointCoord;float d=length(c-.5)*2.;float dot_=pow(max(0.,1.-d),1.5)*1.25;
+    float i=floor(min(k,7.)+.5);float g=texture2D(X,vec2((i+.06+c.x*.88)/8.,c.y)).a;
+    if(k<6.5)g=max(g,.30*smoothstep(1.35,.5,d));float m=mix(g,dot_,soft)*col.a;gl_FragColor=vec4(col.rgb*m,m*.55);}`);
+  gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,a);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+  [['a',0],['b',16]].forEach(([n,o])=>{const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,o)});
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const U=n=>gl.getUniformLocation(pr,n),u={T:U('T'),L:U('L'),D:U('D'),C:U('C'),S:U('S'),W:U('W')};
+  const frame=now=>{
+    const d=Math.min(devicePixelRatio||1,3),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+    gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    if(t0>=0)T=still?30:(now-t0)/1000;
+    const m=Math.min(w*.98,h*.86),pw=Math.min(w*.98,h*.74);
+    gl.uniform1f(u.T,T);gl.uniform1f(u.L,still?0:now/1000);gl.uniform1f(u.D,d);gl.uniform1f(u.C,pw/P.c*1.75);
+    gl.uniform2f(u.S,m/w,m/h);gl.uniform2f(u.W,pw/w,pw*P.r*1.25/P.c/h);
+    gl.drawArrays(gl.POINTS,0,stars);requestAnimationFrame(frame)};
+  requestAnimationFrame(frame);
+};
+if(gl)boot();
+
+/* ---- story ---- */
+let run=0;
+const show=(e,on)=>e.classList.toggle('off',!on);
+const caption=async s=>{show($('cap'),0);await wait(500);$('cap').textContent=s;show($('cap'),1)};
+$('env').onclick=async()=>{
+  if($('s1').classList.contains('open'))return;
+  music.currentTime=0;music.play().catch(()=>{});$('snd').hidden=false;
+  $('s1').classList.add('open');document.querySelector('.hint').textContent='Xat ochilyapti…';
+  await wait(2100);show($('s1'),0);$('s2').hidden=false;await wait(60);show($('s2'),1);$('s2').classList.add('in');
+  await wait(700);for(const e of $('sheet').children){e.classList.add('on');await wait(1000)}
+  $('go').classList.add('on');$('s1').hidden=true;
+};
+const galaxy=async()=>{
+  const me=++run,ok=()=>me===run;show($('end'),0);$('again').hidden=true;t0=performance.now();T=0;
+  caption('Galaktika yig‘ilyapti…');await wait(9200);if(!ok())return;
+  caption('Yulduzlar senga aylanyapti…');await wait(4600);if(!ok())return;
+  show($('cap'),0);await wait(900);show($('end'),1);await wait(2500);$('again').hidden=false;
+};
+$('go').onclick=async()=>{$('go').classList.remove('on');show($('s2'),0);await wait(600);$('s2').hidden=true;galaxy()};
+$('again').onclick=()=>{music.currentTime=0;galaxy()};
+$('snd').onclick=()=>{music.muted=!music.muted;$('snd').classList.toggle('mute',music.muted)};
+document.addEventListener('visibilitychange',()=>{if($('snd').hidden)return;document.hidden?music.pause():music.play().catch(()=>{})});
+}
+</script>
+</body>
+</html>
